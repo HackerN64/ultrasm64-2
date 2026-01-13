@@ -63,6 +63,8 @@ SRC_DIRS := $(shell find src -type d)
 C_FILES  := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
 S_FILES  := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.s))
 
+C_FILES := $(filter-out src/gu/mtxutil.c,$(C_FILES))
+
 # Versions J and below used the C matrix math implementations
 MGU_MATRIX_FILES := mtxcatf normalize scale translate
 ifneq ($(filter $(VERSION),D E F G H I J),)
